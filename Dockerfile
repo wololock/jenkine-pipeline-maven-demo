@@ -1,5 +1,6 @@
-FROM maven:3.6.0-jdk-13
-
-RUN useradd -m -u 1000 -s /bin/bash jenkins
-
-RUN yum install -y openssh-clients
+FROM openjdk:13-alpine
+ARG JAR_FILE
+COPY target/${JAR_FILE} app.jar
+RUN mkdir -p /site/wwwroot/temp/
+RUN apk --no-cache add curl
+ENTRYPOINT ["java","-jar","/app.jar"]
